@@ -219,7 +219,7 @@ interface Translations {
 
 const TRANSLATIONS: Record<string, Translations> = {
     pt: {
-        windowTitle: "MiiSideKick — Configurações (v1.7.0)",
+        windowTitle: "MiiSideKick — Configurações (v1.8.0)",
         headerTitle: "Configurações",
         headerSubtitle: "Personalize seu assistente local.",
         sectionLanguage: "Idioma / Language",
@@ -325,7 +325,7 @@ const TRANSLATIONS: Record<string, Translations> = {
         tabTools: "Ferramentas & Feedback",
     },
     en: {
-        windowTitle: "MiiSideKick — Settings (v1.7.0)",
+        windowTitle: "MiiSideKick — Settings (v1.8.0)",
         headerTitle: "Settings",
         headerSubtitle: "Customize your desktop companion.",
         sectionLanguage: "Language / Idioma",

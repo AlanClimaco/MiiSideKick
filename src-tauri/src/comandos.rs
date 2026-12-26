@@ -452,16 +452,44 @@ pub fn limpar_lixo_pc(app: AppHandle) {
 pub(crate) struct PastasDestino<'a> {
     pub instaladores: &'a Path,
     pub compactados: &'a Path,
+    pub isos: &'a Path,
     pub fontes: &'a Path,
     pub emulacao_saves: &'a Path,
+    // Nintendo
+    pub emulacao_roms_nes: &'a Path,
+    pub emulacao_roms_snes: &'a Path,
+    pub emulacao_roms_n64: &'a Path,
+    pub emulacao_roms_gamecube: &'a Path,
+    pub emulacao_roms_wii: &'a Path,
+    pub emulacao_roms_wiiu: &'a Path,
+    pub emulacao_roms_switch: &'a Path,
+    pub emulacao_roms_gb: &'a Path,
+    pub emulacao_roms_gbc: &'a Path,
+    pub emulacao_roms_gba: &'a Path,
     pub emulacao_roms_nds: &'a Path,
     pub emulacao_roms_3ds: &'a Path,
-    pub emulacao_roms_gba: &'a Path,
-    pub emulacao_roms_snes: &'a Path,
-    pub emulacao_roms_nes: &'a Path,
+    pub emulacao_roms_virtualboy: &'a Path,
+    pub emulacao_roms_pokemonmini: &'a Path,
+    // Sony
     pub emulacao_roms_ps1: &'a Path,
     pub emulacao_roms_ps2: &'a Path,
     pub emulacao_roms_psp: &'a Path,
+    pub emulacao_roms_psvita: &'a Path,
+    // Sega
+    pub emulacao_roms_mastersystem: &'a Path,
+    pub emulacao_roms_gamegear: &'a Path,
+    pub emulacao_roms_megadrive: &'a Path,
+    pub emulacao_roms_sega32x: &'a Path,
+    pub emulacao_roms_dreamcast: &'a Path,
+    // Outros consoles
+    pub emulacao_roms_atari2600: &'a Path,
+    pub emulacao_roms_atari5200: &'a Path,
+    pub emulacao_roms_atari7800: &'a Path,
+    pub emulacao_roms_atarilynx: &'a Path,
+    pub emulacao_roms_atarijaguar: &'a Path,
+    pub emulacao_roms_pcengine: &'a Path,
+    pub emulacao_roms_neogeopocket: &'a Path,
+    pub emulacao_roms_wonderswan: &'a Path,
     pub livros_hqs: &'a Path,
     pub codigo: &'a Path,
     pub documentos: &'a Path,
@@ -566,47 +594,57 @@ pub(crate) fn classificar_arquivo<'a>(path: &Path, pastas: &'a PastasDestino<'a>
             Some(pastas.compactados)
         }
 
+        // Downloads/ISOs:
+        // iso
+        "iso" => Some(pastas.isos),
+
         // Downloads/Fontes:
         // ttf, otf, woff, woff2
         "ttf" | "otf" | "woff" | "woff2" => Some(pastas.fontes),
 
         // Documentos/Emulacao/Saves e Cheats:
-        // cbs, max, psu, xps, pnach, srm, mcd, ps2
-        "cbs" | "max" | "psu" | "xps" | "pnach" | "srm" | "mcd" | "ps2" => {
-            Some(pastas.emulacao_saves)
-        }
+        // cbs, max, psu, xps, pnach, srm, mcd, ps2, sav, dsv, cht, state
+        "cbs" | "max" | "psu" | "xps" | "pnach" | "srm" | "mcd" | "ps2" | "sav" | "dsv"
+        | "cht" | "state" => Some(pastas.emulacao_saves),
 
-        // Documentos/Emulacao/ROMs/NDS:
-        // nds
+        // Nintendo
+        "nes" | "fds" | "unf" | "unif" => Some(pastas.emulacao_roms_nes),
+        "smc" | "sfc" | "fig" | "swc" => Some(pastas.emulacao_roms_snes),
+        "z64" | "n64" | "v64" | "ndd" => Some(pastas.emulacao_roms_n64),
+        "gcm" | "gcz" => Some(pastas.emulacao_roms_gamecube),
+        "wbfs" | "rvz" | "wia" | "wad" => Some(pastas.emulacao_roms_wii),
+        "wud" | "wux" | "wua" | "rpx" => Some(pastas.emulacao_roms_wiiu),
+        "nsp" | "xci" | "nsz" | "xcz" => Some(pastas.emulacao_roms_switch),
+        "gb" | "sgb" => Some(pastas.emulacao_roms_gb),
+        "gbc" => Some(pastas.emulacao_roms_gbc),
+        "gba" => Some(pastas.emulacao_roms_gba),
         "nds" => Some(pastas.emulacao_roms_nds),
+        "3ds" | "3dsx" | "cia" | "cci" | "cxi" => Some(pastas.emulacao_roms_3ds),
+        "vb" | "vboy" => Some(pastas.emulacao_roms_virtualboy),
+        "min" => Some(pastas.emulacao_roms_pokemonmini),
 
-        // Documentos/Emulacao/ROMs/3DS:
-        // 3ds, cia
-        "3ds" | "cia" => Some(pastas.emulacao_roms_3ds),
-
-        // Documentos/Emulacao/ROMs/GBA:
-        // gba, gbc, gb
-        "gba" | "gbc" | "gb" => Some(pastas.emulacao_roms_gba),
-
-        // Documentos/Emulacao/ROMs/SNES:
-        // smc, sfc
-        "smc" | "sfc" => Some(pastas.emulacao_roms_snes),
-
-        // Documentos/Emulacao/ROMs/NES:
-        // nes
-        "nes" => Some(pastas.emulacao_roms_nes),
-
-        // Documentos/Emulacao/ROMs/PS1:
-        // cue, pbp
-        "cue" | "pbp" => Some(pastas.emulacao_roms_ps1),
-
-        // Documentos/Emulacao/ROMs/PS2:
-        // iso, img, chd
-        "iso" | "img" | "chd" => Some(pastas.emulacao_roms_ps2),
-
-        // Documentos/Emulacao/ROMs/PSP:
-        // cso
+        // Sony
+        "cue" | "pbp" | "ecm" => Some(pastas.emulacao_roms_ps1),
+        "img" | "chd" => Some(pastas.emulacao_roms_ps2),
         "cso" => Some(pastas.emulacao_roms_psp),
+        "vpk" => Some(pastas.emulacao_roms_psvita),
+
+        // Sega (NOTA: não incluir "md" em MegaDrive pois pertence a Documentos/Codigo)
+        "sms" => Some(pastas.emulacao_roms_mastersystem),
+        "gg" => Some(pastas.emulacao_roms_gamegear),
+        "gen" | "smd" | "68k" => Some(pastas.emulacao_roms_megadrive),
+        "32x" => Some(pastas.emulacao_roms_sega32x),
+        "gdi" | "cdi" => Some(pastas.emulacao_roms_dreamcast),
+
+        // Outros consoles
+        "a26" => Some(pastas.emulacao_roms_atari2600),
+        "a52" => Some(pastas.emulacao_roms_atari5200),
+        "a78" => Some(pastas.emulacao_roms_atari7800),
+        "lnx" => Some(pastas.emulacao_roms_atarilynx),
+        "j64" | "jag" => Some(pastas.emulacao_roms_atarijaguar),
+        "pce" => Some(pastas.emulacao_roms_pcengine),
+        "ngp" | "ngc" | "ngpc" => Some(pastas.emulacao_roms_neogeopocket),
+        "ws" | "wsc" => Some(pastas.emulacao_roms_wonderswan),
 
         // Documentos/Livros e HQs:
         // epub, mobi, azw, azw3, fb2, cbr, cbz, cbt, cb7
@@ -773,19 +811,47 @@ pub fn organizar_downloads(app: AppHandle) {
         ) {
             let instaladores_dir = downloads_dir.join("Instaladores");
             let compactados_dir = downloads_dir.join("Compactados");
+            let isos_dir = downloads_dir.join("ISOs");
             let fontes_dir = downloads_dir.join("Fontes");
 
             let emulacao_dir = docs_dir.join("Emulacao");
             let emulacao_saves_dir = emulacao_dir.join("Saves e Cheats");
             let emulacao_roms_dir = emulacao_dir.join("ROMs");
+            // Nintendo
+            let emulacao_roms_nes_dir = emulacao_roms_dir.join("NES");
+            let emulacao_roms_snes_dir = emulacao_roms_dir.join("SNES");
+            let emulacao_roms_n64_dir = emulacao_roms_dir.join("N64");
+            let emulacao_roms_gamecube_dir = emulacao_roms_dir.join("GameCube");
+            let emulacao_roms_wii_dir = emulacao_roms_dir.join("Wii");
+            let emulacao_roms_wiiu_dir = emulacao_roms_dir.join("WiiU");
+            let emulacao_roms_switch_dir = emulacao_roms_dir.join("Switch");
+            let emulacao_roms_gb_dir = emulacao_roms_dir.join("GB");
+            let emulacao_roms_gbc_dir = emulacao_roms_dir.join("GBC");
+            let emulacao_roms_gba_dir = emulacao_roms_dir.join("GBA");
             let emulacao_roms_nds_dir = emulacao_roms_dir.join("NDS");
             let emulacao_roms_3ds_dir = emulacao_roms_dir.join("3DS");
-            let emulacao_roms_gba_dir = emulacao_roms_dir.join("GBA");
-            let emulacao_roms_snes_dir = emulacao_roms_dir.join("SNES");
-            let emulacao_roms_nes_dir = emulacao_roms_dir.join("NES");
+            let emulacao_roms_virtualboy_dir = emulacao_roms_dir.join("VirtualBoy");
+            let emulacao_roms_pokemonmini_dir = emulacao_roms_dir.join("PokemonMini");
+            // Sony
             let emulacao_roms_ps1_dir = emulacao_roms_dir.join("PS1");
             let emulacao_roms_ps2_dir = emulacao_roms_dir.join("PS2");
             let emulacao_roms_psp_dir = emulacao_roms_dir.join("PSP");
+            let emulacao_roms_psvita_dir = emulacao_roms_dir.join("PSVita");
+            // Sega
+            let emulacao_roms_mastersystem_dir = emulacao_roms_dir.join("MasterSystem");
+            let emulacao_roms_gamegear_dir = emulacao_roms_dir.join("GameGear");
+            let emulacao_roms_megadrive_dir = emulacao_roms_dir.join("MegaDrive");
+            let emulacao_roms_sega32x_dir = emulacao_roms_dir.join("Sega32X");
+            let emulacao_roms_dreamcast_dir = emulacao_roms_dir.join("Dreamcast");
+            // Outros consoles
+            let emulacao_roms_atari2600_dir = emulacao_roms_dir.join("Atari2600");
+            let emulacao_roms_atari5200_dir = emulacao_roms_dir.join("Atari5200");
+            let emulacao_roms_atari7800_dir = emulacao_roms_dir.join("Atari7800");
+            let emulacao_roms_atarilynx_dir = emulacao_roms_dir.join("AtariLynx");
+            let emulacao_roms_atarijaguar_dir = emulacao_roms_dir.join("AtariJaguar");
+            let emulacao_roms_pcengine_dir = emulacao_roms_dir.join("PCEngine");
+            let emulacao_roms_neogeopocket_dir = emulacao_roms_dir.join("NeoGeoPocket");
+            let emulacao_roms_wonderswan_dir = emulacao_roms_dir.join("WonderSwan");
 
             let livros_hqs_dir = docs_dir.join("Livros e HQs");
             let codigo_dir = docs_dir.join("Codigo");
@@ -795,16 +861,40 @@ pub fn organizar_downloads(app: AppHandle) {
             let pastas = PastasDestino {
                 instaladores: &instaladores_dir,
                 compactados: &compactados_dir,
+                isos: &isos_dir,
                 fontes: &fontes_dir,
                 emulacao_saves: &emulacao_saves_dir,
+                emulacao_roms_nes: &emulacao_roms_nes_dir,
+                emulacao_roms_snes: &emulacao_roms_snes_dir,
+                emulacao_roms_n64: &emulacao_roms_n64_dir,
+                emulacao_roms_gamecube: &emulacao_roms_gamecube_dir,
+                emulacao_roms_wii: &emulacao_roms_wii_dir,
+                emulacao_roms_wiiu: &emulacao_roms_wiiu_dir,
+                emulacao_roms_switch: &emulacao_roms_switch_dir,
+                emulacao_roms_gb: &emulacao_roms_gb_dir,
+                emulacao_roms_gbc: &emulacao_roms_gbc_dir,
+                emulacao_roms_gba: &emulacao_roms_gba_dir,
                 emulacao_roms_nds: &emulacao_roms_nds_dir,
                 emulacao_roms_3ds: &emulacao_roms_3ds_dir,
-                emulacao_roms_gba: &emulacao_roms_gba_dir,
-                emulacao_roms_snes: &emulacao_roms_snes_dir,
-                emulacao_roms_nes: &emulacao_roms_nes_dir,
+                emulacao_roms_virtualboy: &emulacao_roms_virtualboy_dir,
+                emulacao_roms_pokemonmini: &emulacao_roms_pokemonmini_dir,
                 emulacao_roms_ps1: &emulacao_roms_ps1_dir,
                 emulacao_roms_ps2: &emulacao_roms_ps2_dir,
                 emulacao_roms_psp: &emulacao_roms_psp_dir,
+                emulacao_roms_psvita: &emulacao_roms_psvita_dir,
+                emulacao_roms_mastersystem: &emulacao_roms_mastersystem_dir,
+                emulacao_roms_gamegear: &emulacao_roms_gamegear_dir,
+                emulacao_roms_megadrive: &emulacao_roms_megadrive_dir,
+                emulacao_roms_sega32x: &emulacao_roms_sega32x_dir,
+                emulacao_roms_dreamcast: &emulacao_roms_dreamcast_dir,
+                emulacao_roms_atari2600: &emulacao_roms_atari2600_dir,
+                emulacao_roms_atari5200: &emulacao_roms_atari5200_dir,
+                emulacao_roms_atari7800: &emulacao_roms_atari7800_dir,
+                emulacao_roms_atarilynx: &emulacao_roms_atarilynx_dir,
+                emulacao_roms_atarijaguar: &emulacao_roms_atarijaguar_dir,
+                emulacao_roms_pcengine: &emulacao_roms_pcengine_dir,
+                emulacao_roms_neogeopocket: &emulacao_roms_neogeopocket_dir,
+                emulacao_roms_wonderswan: &emulacao_roms_wonderswan_dir,
                 livros_hqs: &livros_hqs_dir,
                 codigo: &codigo_dir,
                 documentos: &docs_dir,
@@ -2530,16 +2620,45 @@ mod tests {
     fn test_classificacao_todas_as_extensoes() {
         let p_inst = Path::new("/downloads/Instaladores");
         let p_comp = Path::new("/downloads/Compactados");
+        let p_isos = Path::new("/downloads/ISOs");
         let p_font = Path::new("/downloads/Fontes");
         let p_saves = Path::new("/docs/Emulacao/Saves e Cheats");
+        // Nintendo
+        let p_roms_nes = Path::new("/docs/Emulacao/ROMs/NES");
+        let p_roms_snes = Path::new("/docs/Emulacao/ROMs/SNES");
+        let p_roms_n64 = Path::new("/docs/Emulacao/ROMs/N64");
+        let p_roms_gc = Path::new("/docs/Emulacao/ROMs/GameCube");
+        let p_roms_wii = Path::new("/docs/Emulacao/ROMs/Wii");
+        let p_roms_wiiu = Path::new("/docs/Emulacao/ROMs/WiiU");
+        let p_roms_switch = Path::new("/docs/Emulacao/ROMs/Switch");
+        let p_roms_gb = Path::new("/docs/Emulacao/ROMs/GB");
+        let p_roms_gbc = Path::new("/docs/Emulacao/ROMs/GBC");
+        let p_roms_gba = Path::new("/docs/Emulacao/ROMs/GBA");
         let p_roms_nds = Path::new("/docs/Emulacao/ROMs/NDS");
         let p_roms_3ds = Path::new("/docs/Emulacao/ROMs/3DS");
-        let p_roms_gba = Path::new("/docs/Emulacao/ROMs/GBA");
-        let p_roms_snes = Path::new("/docs/Emulacao/ROMs/SNES");
-        let p_roms_nes = Path::new("/docs/Emulacao/ROMs/NES");
+        let p_roms_vb = Path::new("/docs/Emulacao/ROMs/VirtualBoy");
+        let p_roms_pmini = Path::new("/docs/Emulacao/ROMs/PokemonMini");
+        // Sony
         let p_roms_ps1 = Path::new("/docs/Emulacao/ROMs/PS1");
         let p_roms_ps2 = Path::new("/docs/Emulacao/ROMs/PS2");
         let p_roms_psp = Path::new("/docs/Emulacao/ROMs/PSP");
+        let p_roms_psvita = Path::new("/docs/Emulacao/ROMs/PSVita");
+        // Sega
+        let p_roms_ms = Path::new("/docs/Emulacao/ROMs/MasterSystem");
+        let p_roms_gg = Path::new("/docs/Emulacao/ROMs/GameGear");
+        let p_roms_md = Path::new("/docs/Emulacao/ROMs/MegaDrive");
+        let p_roms_32x = Path::new("/docs/Emulacao/ROMs/Sega32X");
+        let p_roms_dc = Path::new("/docs/Emulacao/ROMs/Dreamcast");
+        // Outros
+        let p_roms_a26 = Path::new("/docs/Emulacao/ROMs/Atari2600");
+        let p_roms_a52 = Path::new("/docs/Emulacao/ROMs/Atari5200");
+        let p_roms_a78 = Path::new("/docs/Emulacao/ROMs/Atari7800");
+        let p_roms_lnx = Path::new("/docs/Emulacao/ROMs/AtariLynx");
+        let p_roms_jag = Path::new("/docs/Emulacao/ROMs/AtariJaguar");
+        let p_roms_pce = Path::new("/docs/Emulacao/ROMs/PCEngine");
+        let p_roms_ngp = Path::new("/docs/Emulacao/ROMs/NeoGeoPocket");
+        let p_roms_ws = Path::new("/docs/Emulacao/ROMs/WonderSwan");
+
         let p_livros = Path::new("/docs/Livros e HQs");
         let p_codigo = Path::new("/docs/Codigo");
         let p_docs = Path::new("/docs");
@@ -2551,16 +2670,40 @@ mod tests {
         let pastas = PastasDestino {
             instaladores: p_inst,
             compactados: p_comp,
+            isos: p_isos,
             fontes: p_font,
             emulacao_saves: p_saves,
+            emulacao_roms_nes: p_roms_nes,
+            emulacao_roms_snes: p_roms_snes,
+            emulacao_roms_n64: p_roms_n64,
+            emulacao_roms_gamecube: p_roms_gc,
+            emulacao_roms_wii: p_roms_wii,
+            emulacao_roms_wiiu: p_roms_wiiu,
+            emulacao_roms_switch: p_roms_switch,
+            emulacao_roms_gb: p_roms_gb,
+            emulacao_roms_gbc: p_roms_gbc,
+            emulacao_roms_gba: p_roms_gba,
             emulacao_roms_nds: p_roms_nds,
             emulacao_roms_3ds: p_roms_3ds,
-            emulacao_roms_gba: p_roms_gba,
-            emulacao_roms_snes: p_roms_snes,
-            emulacao_roms_nes: p_roms_nes,
+            emulacao_roms_virtualboy: p_roms_vb,
+            emulacao_roms_pokemonmini: p_roms_pmini,
             emulacao_roms_ps1: p_roms_ps1,
             emulacao_roms_ps2: p_roms_ps2,
             emulacao_roms_psp: p_roms_psp,
+            emulacao_roms_psvita: p_roms_psvita,
+            emulacao_roms_mastersystem: p_roms_ms,
+            emulacao_roms_gamegear: p_roms_gg,
+            emulacao_roms_megadrive: p_roms_md,
+            emulacao_roms_sega32x: p_roms_32x,
+            emulacao_roms_dreamcast: p_roms_dc,
+            emulacao_roms_atari2600: p_roms_a26,
+            emulacao_roms_atari5200: p_roms_a52,
+            emulacao_roms_atari7800: p_roms_a78,
+            emulacao_roms_atarilynx: p_roms_lnx,
+            emulacao_roms_atarijaguar: p_roms_jag,
+            emulacao_roms_pcengine: p_roms_pce,
+            emulacao_roms_neogeopocket: p_roms_ngp,
+            emulacao_roms_wonderswan: p_roms_ws,
             livros_hqs: p_livros,
             codigo: p_codigo,
             documentos: p_docs,
@@ -2600,6 +2743,14 @@ mod tests {
             );
         }
 
+        // Downloads/ISOs:
+        // iso
+        assert_eq!(
+            classificar_arquivo(&PathBuf::from("sistema.iso"), &pastas),
+            Some(p_isos),
+            "Falhou na extensão iso"
+        );
+
         // Downloads/Fontes:
         // ttf, otf, woff, woff2
         for ext in &["ttf", "otf", "woff", "woff2"] {
@@ -2613,8 +2764,10 @@ mod tests {
         }
 
         // Documentos/Emulacao/Saves e Cheats:
-        // cbs, max, psu, xps, pnach, srm, mcd, ps2
-        for ext in &["cbs", "max", "psu", "xps", "pnach", "srm", "mcd", "ps2"] {
+        // cbs, max, psu, xps, pnach, srm, mcd, ps2, sav, dsv, cht, state
+        for ext in &[
+            "cbs", "max", "psu", "xps", "pnach", "srm", "mcd", "ps2", "sav", "dsv", "cht", "state",
+        ] {
             let f = PathBuf::from(format!("arquivo.{}", ext));
             assert_eq!(
                 classificar_arquivo(&f, &pastas),
@@ -2624,100 +2777,52 @@ mod tests {
             );
         }
 
-        // Documentos/Emulacao/ROMs/NDS:
-        // nds
-        for ext in &["nds"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_nds),
-                "Falhou na extensão NDS: {}",
-                ext
-            );
-        }
+        // Nintendo, Sony, Sega e outros consoles
+        let casos_consoles: &[(&[&str], &Path, &str)] = &[
+            (&["nes", "fds", "unf", "unif"], p_roms_nes, "NES"),
+            (&["smc", "sfc", "fig", "swc"], p_roms_snes, "SNES"),
+            (&["z64", "n64", "v64", "ndd"], p_roms_n64, "N64"),
+            (&["gcm", "gcz"], p_roms_gc, "GameCube"),
+            (&["wbfs", "rvz", "wia", "wad"], p_roms_wii, "Wii"),
+            (&["wud", "wux", "wua", "rpx"], p_roms_wiiu, "WiiU"),
+            (&["nsp", "xci", "nsz", "xcz"], p_roms_switch, "Switch"),
+            (&["gb", "sgb"], p_roms_gb, "GB"),
+            (&["gbc"], p_roms_gbc, "GBC"),
+            (&["gba"], p_roms_gba, "GBA"),
+            (&["nds"], p_roms_nds, "NDS"),
+            (&["3ds", "3dsx", "cia", "cci", "cxi"], p_roms_3ds, "3DS"),
+            (&["vb", "vboy"], p_roms_vb, "VirtualBoy"),
+            (&["min"], p_roms_pmini, "PokemonMini"),
+            (&["cue", "pbp", "ecm"], p_roms_ps1, "PS1"),
+            (&["img", "chd"], p_roms_ps2, "PS2"),
+            (&["cso"], p_roms_psp, "PSP"),
+            (&["vpk"], p_roms_psvita, "PSVita"),
+            (&["sms"], p_roms_ms, "MasterSystem"),
+            (&["gg"], p_roms_gg, "GameGear"),
+            (&["gen", "smd", "68k"], p_roms_md, "MegaDrive"),
+            (&["32x"], p_roms_32x, "Sega32X"),
+            (&["gdi", "cdi"], p_roms_dc, "Dreamcast"),
+            (&["a26"], p_roms_a26, "Atari2600"),
+            (&["a52"], p_roms_a52, "Atari5200"),
+            (&["a78"], p_roms_a78, "Atari7800"),
+            (&["lnx"], p_roms_lnx, "AtariLynx"),
+            (&["j64", "jag"], p_roms_jag, "AtariJaguar"),
+            (&["pce"], p_roms_pce, "PCEngine"),
+            (&["ngp", "ngc", "ngpc"], p_roms_ngp, "NeoGeoPocket"),
+            (&["ws", "wsc"], p_roms_ws, "WonderSwan"),
+        ];
 
-        // Documentos/Emulacao/ROMs/3DS:
-        // 3ds, cia
-        for ext in &["3ds", "cia"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_3ds),
-                "Falhou na extensão 3DS: {}",
-                ext
-            );
-        }
-
-        // Documentos/Emulacao/ROMs/GBA:
-        // gba, gbc, gb
-        for ext in &["gba", "gbc", "gb"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_gba),
-                "Falhou na extensão GBA: {}",
-                ext
-            );
-        }
-
-        // Documentos/Emulacao/ROMs/SNES:
-        // smc, sfc
-        for ext in &["smc", "sfc"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_snes),
-                "Falhou na extensão SNES: {}",
-                ext
-            );
-        }
-
-        // Documentos/Emulacao/ROMs/NES:
-        // nes
-        for ext in &["nes"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_nes),
-                "Falhou na extensão NES: {}",
-                ext
-            );
-        }
-
-        // Documentos/Emulacao/ROMs/PS1:
-        // cue, pbp
-        for ext in &["cue", "pbp"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_ps1),
-                "Falhou na extensão PS1: {}",
-                ext
-            );
-        }
-
-        // Documentos/Emulacao/ROMs/PS2:
-        // iso, img, chd
-        for ext in &["iso", "img", "chd"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_ps2),
-                "Falhou na extensão PS2: {}",
-                ext
-            );
-        }
-
-        // Documentos/Emulacao/ROMs/PSP:
-        // cso
-        for ext in &["cso"] {
-            let f = PathBuf::from(format!("arquivo.{}", ext));
-            assert_eq!(
-                classificar_arquivo(&f, &pastas),
-                Some(p_roms_psp),
-                "Falhou na extensão PSP: {}",
-                ext
-            );
+        for (exts, destino, console) in casos_consoles {
+            for ext in *exts {
+                let f = PathBuf::from(format!("jogo.{}", ext));
+                assert_eq!(
+                    classificar_arquivo(&f, &pastas),
+                    Some(*destino),
+                    "Falhou na extensão {} ({})",
+                    ext,
+                    console
+                );
+            }
         }
 
         // Documentos/Livros e HQs:
@@ -2840,16 +2945,40 @@ mod tests {
         let pastas = PastasDestino {
             instaladores: &inst_dir,
             compactados: &dummy_dir,
+            isos: &dummy_dir,
             fontes: &dummy_dir,
             emulacao_saves: &dummy_dir,
+            emulacao_roms_nes: &dummy_dir,
+            emulacao_roms_snes: &dummy_dir,
+            emulacao_roms_n64: &dummy_dir,
+            emulacao_roms_gamecube: &dummy_dir,
+            emulacao_roms_wii: &dummy_dir,
+            emulacao_roms_wiiu: &dummy_dir,
+            emulacao_roms_switch: &dummy_dir,
+            emulacao_roms_gb: &dummy_dir,
+            emulacao_roms_gbc: &dummy_dir,
+            emulacao_roms_gba: &dummy_dir,
             emulacao_roms_nds: &dummy_dir,
             emulacao_roms_3ds: &dummy_dir,
-            emulacao_roms_gba: &dummy_dir,
-            emulacao_roms_snes: &dummy_dir,
-            emulacao_roms_nes: &dummy_dir,
+            emulacao_roms_virtualboy: &dummy_dir,
+            emulacao_roms_pokemonmini: &dummy_dir,
             emulacao_roms_ps1: &ps1_dir,
             emulacao_roms_ps2: &dummy_dir,
             emulacao_roms_psp: &dummy_dir,
+            emulacao_roms_psvita: &dummy_dir,
+            emulacao_roms_mastersystem: &dummy_dir,
+            emulacao_roms_gamegear: &dummy_dir,
+            emulacao_roms_megadrive: &dummy_dir,
+            emulacao_roms_sega32x: &dummy_dir,
+            emulacao_roms_dreamcast: &dummy_dir,
+            emulacao_roms_atari2600: &dummy_dir,
+            emulacao_roms_atari5200: &dummy_dir,
+            emulacao_roms_atari7800: &dummy_dir,
+            emulacao_roms_atarilynx: &dummy_dir,
+            emulacao_roms_atarijaguar: &dummy_dir,
+            emulacao_roms_pcengine: &dummy_dir,
+            emulacao_roms_neogeopocket: &dummy_dir,
+            emulacao_roms_wonderswan: &dummy_dir,
             livros_hqs: &dummy_dir,
             codigo: &dummy_dir,
             documentos: &dummy_dir,
