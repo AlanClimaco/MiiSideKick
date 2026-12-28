@@ -718,6 +718,39 @@ pub(crate) fn classificar_arquivo<'a>(path: &Path, pastas: &'a PastasDestino<'a>
     }
 }
 
+/// Determina se um arquivo não mapeado deve ser movido para `Downloads/Desconhecidos`.
+/// Aplica travas de segurança para ignorar downloads incompletos, arquivos de sistema/ocultos
+/// e arquivos sem extensão.
+pub(crate) fn fallback_desconhecido<'a>(
+    path: &Path,
+    desconhecidos_dir: &'a Path,
+) -> Option<&'a Path> {
+    let file_name = path.file_name()?.to_str()?;
+
+    // Ignora arquivos ocultos (iniciados por '.') como .DS_Store
+    if file_name.starts_with('.') {
+        return None;
+    }
+
+    // Ignora arquivos de sistema do Windows (case-insensitive)
+    let nome_lower = file_name.to_lowercase();
+    if nome_lower == "desktop.ini" || nome_lower == "thumbs.db" {
+        return None;
+    }
+
+    // Ignora arquivos sem extensão (ou terminando com ponto vazio)
+    let ext = path.extension()?.to_str()?.to_lowercase();
+    if ext.is_empty() {
+        return None;
+    }
+
+    // Ignora downloads incompletos/temporários de navegadores e gerenciadores
+    match ext.as_str() {
+        "crdownload" | "part" | "tmp" | "download" | "opdownload" => None,
+        _ => Some(desconhecidos_dir),
+    }
+}
+
 /// Função auxiliar segura para mover arquivos:
 /// - Cria o diretório de destino sob demanda (lazy) apenas antes de mover o arquivo.
 /// - Previne sobrescrita anexando timestamp UNIX se o arquivo de destino já existir.
@@ -813,6 +846,7 @@ pub fn organizar_downloads(app: AppHandle) {
             let compactados_dir = downloads_dir.join("Compactados");
             let isos_dir = downloads_dir.join("ISOs");
             let fontes_dir = downloads_dir.join("Fontes");
+            let desconhecidos_dir = downloads_dir.join("Desconhecidos");
 
             let emulacao_dir = docs_dir.join("Emulacao");
             let emulacao_saves_dir = emulacao_dir.join("Saves e Cheats");
@@ -913,7 +947,8 @@ pub fn organizar_downloads(app: AppHandle) {
 
                     if path.is_file() {
                         let destino_opt = crate::organizador::encontrar_destino_para_arquivo(&path, &regras)
-                            .or_else(|| classificar_arquivo(&path, &pastas).map(|p| p.to_path_buf()));
+                            .or_else(|| classificar_arquivo(&path, &pastas).map(|p| p.to_path_buf()))
+                            .or_else(|| fallback_desconhecido(&path, &desconhecidos_dir).map(|p| p.to_path_buf()));
 
                         if let Some(dest_dir) = destino_opt {
                             if mover_arquivo_seguro(&path, &dest_dir).is_ok() {
@@ -3016,6 +3051,76 @@ mod tests {
 
         // Limpeza
         let _ = fs::remove_dir_all(&tmp_dir);
+    }
+
+    #[test]
+    fn test_fallback_desconhecidos_e_travas_seguranca() {
+        let desconhecidos_dir = Path::new("/downloads/Desconhecidos");
+
+        // Extensões desconhecidas devem ser direcionadas para Downloads/Desconhecidos
+        for arquivo in &["zelda.lod", "zelda.twilight", "backup.customext", "UPPER.XYZ"] {
+            let p = Path::new(arquivo);
+            assert_eq!(
+                fallback_desconhecido(p, desconhecidos_dir),
+                Some(desconhecidos_dir),
+                "Deveria mover para Desconhecidos: {}",
+                arquivo
+            );
+        }
+
+        // Downloads incompletos/temporários devem ser ignorados (None)
+        for temp in &[
+            "video.mp4.crdownload",
+            "iso.part",
+            "setup.tmp",
+            "arquivo.download",
+            "pacote.opdownload",
+            "TESTE.CRDOWNLOAD",
+            "TESTE.PART",
+            "TESTE.TMP",
+            "TESTE.DOWNLOAD",
+            "TESTE.OPDOWNLOAD",
+        ] {
+            let p = Path::new(temp);
+            assert_eq!(
+                fallback_desconhecido(p, desconhecidos_dir),
+                None,
+                "Deveria ignorar download temporário: {}",
+                temp
+            );
+        }
+
+        // Arquivos de sistema/ocultos devem ser ignorados (None)
+        for sys in &[
+            "desktop.ini",
+            "DESKTOP.INI",
+            "Desktop.Ini",
+            "thumbs.db",
+            "Thumbs.db",
+            "THUMBS.DB",
+            ".DS_Store",
+            ".hidden.lod",
+            ".gitignore",
+        ] {
+            let p = Path::new(sys);
+            assert_eq!(
+                fallback_desconhecido(p, desconhecidos_dir),
+                None,
+                "Deveria ignorar arquivo de sistema/oculto: {}",
+                sys
+            );
+        }
+
+        // Arquivos sem extensão devem ser ignorados (None)
+        for sem_ext in &["README", "Makefile", "arquivo_sem_extensao", "termina_ponto."] {
+            let p = Path::new(sem_ext);
+            assert_eq!(
+                fallback_desconhecido(p, desconhecidos_dir),
+                None,
+                "Deveria ignorar arquivo sem extensão: {}",
+                sem_ext
+            );
+        }
     }
 
     #[test]
